@@ -72,7 +72,7 @@ http://127.0.0.1:8000/
 
 ### Использование
 
-Загрузите озвучку и сценарий в TXT, SRT, VTT или CSV, затем исходное видео и настройки экспорта. Долговечная очередь продолжает обработку независимо от открытой страницы. После проверки доступны M4A/WAV, отдельные фрагменты, SRT, CSV и FCPXML для Premiere/DaVinci. Инструмент «Аудио в текст» распознаёт речь, сохраняет пунктуацию и абзацы и экспортирует редактируемый результат в TXT или DOCX. Для работы требуются FFmpeg и действующий `GROQ_API_KEY` в `.env`.
+Загрузите озвучку и сценарий в TXT, SRT, VTT или CSV, затем исходное видео и настройки экспорта. Долговечная очередь продолжает обработку независимо от открытой страницы. После проверки доступны M4A/WAV, отдельные фрагменты, SRT, CSV и FCPXML для Premiere/DaVinci. Инструмент «Аудио или видео в текст» распознаёт речь из аудио- и видеофайлов, сохраняет пунктуацию и абзацы и экспортирует редактируемый результат в TXT или DOCX. Для работы требуются FFmpeg и действующий `GROQ_API_KEY` в `.env`.
 
 ### Очередь и хранение
 
@@ -214,4 +214,4 @@ http://127.0.0.1:8000/
 
 ### Usage
 
-Upload the voiceover and a TXT, SRT, VTT or CSV script, then add the source video and export settings. The durable queue runs independently from the page. Exports include M4A/WAV, separate clips, SRT, CSV and FCPXML for Premiere/DaVinci. The Audio to text tool recognizes speech, formats punctuation and paragraphs, and exports editable TXT or DOCX. See the Russian section for worker, retention and architecture commands. FFmpeg and a valid `GROQ_API_KEY` are required.
+Upload the voiceover and a TXT, SRT, VTT or CSV script, then add the source video and export settings. The durable queue runs independently from the page. Exports include M4A/WAV, separate clips, SRT, CSV and FCPXML for Premiere/DaVinci. The Audio or video to text tool recognizes speech in audio and video files, formats punctuation and paragraphs, and exports editable TXT or DOCX. See the Russian section for worker, retention and architecture commands. FFmpeg and a valid `GROQ_API_KEY` are required.

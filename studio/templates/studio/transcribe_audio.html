@@ -1,16 +1,16 @@
 {% extends "studio/base.html" %}
 {% load i18n %}
-{% block title %}{% trans "Audio to text — Voiceover Studio" %}{% endblock %}
-{% block topbar_title %}{% trans "Audio to text" %}{% endblock %}
+{% block title %}{% trans "Audio or video to text — Voiceover Studio" %}{% endblock %}
+{% block topbar_title %}{% trans "Audio or video to text" %}{% endblock %}
 {% block navigation %}<nav class="workflow-nav"><a href="{% url 'tools-index' %}">← {% trans "All tools" %}</a><span>{% trans "The original file remains unchanged" %}</span></nav>{% endblock %}
 {% block content %}
-<div class="page-heading compact transcription-heading"><div><p class="eyebrow"><span></span>{% trans "Speech recognition" %}</p><h1>{% trans "Audio to text" %}</h1><p class="lead">{% trans "Get a clean, readable transcript from audio or video — with punctuation, paragraphs and your terminology." %}</p></div><span class="transcription-format"><i>Ab</i><b>→</b><i>TXT</i></span></div>
+<div class="page-heading compact transcription-heading"><div><p class="eyebrow"><span></span>{% trans "Speech recognition" %}</p><h1>{% trans "Audio or video to text" %}</h1><p class="lead">{% trans "Get a clean, readable transcript from audio or video — with punctuation, paragraphs and your terminology." %}</p></div><span class="transcription-format"><i>Ab</i><b>→</b><i>TXT</i></span></div>
 
 <div class="work-layout transcription-layout">
   <section class="card work-card">
     <div class="card-heading"><span class="heading-icon blue-icon"><svg viewBox="0 0 24 24"><path d="M5 5h9M5 9h14M5 13h11M5 17h7M18 15v5M15.5 17.5h5"/></svg></span><div><p class="step">{% trans "Source and text style" %}</p><h2>{% trans "Prepare the transcript" %}</h2><p>{% trans "Choose a file and how carefully the result should be formatted." %}</p></div></div>
     <form class="studio-form transcription-form" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}
-      <div class="field-block"><div class="field-title"><label for="{{ form.media.id_for_label }}">{% trans "Audio or video" %}</label><span>{% trans "Required" %}</span></div><label class="file-drop transcription-drop">{{ form.media }}<span class="file-drop-icon blue-file"><svg viewBox="0 0 24 24"><path d="M12 16V5M8 9l4-4 4 4M5 15v4h14v-4"/></svg></span><strong>{% trans "Choose an audio or video file" %}</strong><small>MP3, WAV, M4A, FLAC, OGG, MP4, WebM, MKV</small></label>{{ form.media.errors }}</div>
+      <div class="field-block"><div class="field-title"><label for="{{ form.media.id_for_label }}">{% trans "Audio or video" %}</label><span>{% trans "Required" %}</span></div><label class="file-drop transcription-drop">{{ form.media }}<span class="file-drop-icon blue-file"><svg viewBox="0 0 24 24"><path d="M12 16V5M8 9l4-4 4 4M5 15v4h14v-4"/></svg></span><strong>{% trans "Choose an audio or video file" %}</strong><small>MP3, WAV, M4A, FLAC, OGG, MP4, MOV, WebM, MKV</small></label>{{ form.media.errors }}</div>
 
       <div class="transcription-basics"><label><span>{{ form.language.label }}</span>{{ form.language }}</label><label><span>{{ form.export_format.label }}</span>{{ form.export_format }}</label></div>
 

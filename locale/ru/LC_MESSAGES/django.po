@@ -439,8 +439,8 @@ msgstr "Весь текст был прочитан несколько раз"
 msgid "Determine automatically"
 msgstr "Определить автоматически"
 
-msgid "Audio to text"
-msgstr "Аудио в текст"
+msgid "Audio or video to text"
+msgstr "Аудио или видео в текст"
 
 msgid "Replace a voiceover fragment"
 msgstr "Заменить фрагмент озвучки"
@@ -2350,8 +2350,8 @@ msgstr "Экспорт SRT и VTT"
 msgid "Text matching"
 msgstr "Сопоставление текста"
 
-msgid "Audio to text — Voiceover Studio"
-msgstr "Аудио в текст — Студия озвучки"
+msgid "Audio or video to text — Voiceover Studio"
+msgstr "Аудио или видео в текст — Студия озвучки"
 
 msgid "The original file remains unchanged"
 msgstr "Исходный файл останется без изменений"

@@ -407,7 +407,7 @@ class MediaToolJob(models.Model):
     KIND_DURATIONS = "check-durations"
     KIND_SUBTITLES = "create-subtitles"
     KIND_CHOICES = [
-        (KIND_TRANSCRIBE, _("Audio to text")),
+        (KIND_TRANSCRIBE, _("Audio or video to text")),
         (KIND_EDIT_AUDIO, _("Edit audio")),
         (KIND_REPLACE, _("Replace a voiceover fragment")),
         (KIND_SPLIT, _("Split voiceover into phrases")),

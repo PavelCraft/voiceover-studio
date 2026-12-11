@@ -536,7 +536,7 @@ class CreateSubtitlesToolForm(forms.Form):
 class TranscribeAudioToolForm(forms.Form):
     media = forms.FileField(
         label=_("Audio or video"),
-        widget=forms.FileInput(attrs={"accept": "audio/*,video/*,.mkv,.flac,.m4a,.ogg,.webm"}),
+        widget=forms.FileInput(attrs={"accept": "audio/*,video/*,.mov,.mkv,.flac,.m4a,.ogg,.webm"}),
     )
     language = forms.ChoiceField(
         choices=[

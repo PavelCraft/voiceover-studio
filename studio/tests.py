@@ -1145,7 +1145,7 @@ class MediaToolsTests(TransactionTestCase):
         self.assertEqual(tools.status_code, 200)
         self.assertEqual(merge.status_code, 200)
         self.assertContains(tools, "Объединить видео с аудио")
-        self.assertContains(tools, "Аудио в текст")
+        self.assertContains(tools, "Аудио или видео в текст")
         self.assertContains(tools, "Разметка фраз по времени")
         self.assertContains(tools, "Заменить фрагмент озвучки")
         self.assertContains(tools, "Подготовить озвучку")
@@ -2011,6 +2011,9 @@ class MediaToolsTests(TransactionTestCase):
     def test_audio_to_text_interface_is_available(self):
         response = self.client.get("/tools/audio-to-text/")
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Аудио или видео в текст")
+        self.assertContains(response, 'accept="audio/*,video/*,.mov,.mkv,.flac,.m4a,.ogg,.webm"')
+        self.assertContains(response, "MP4, MOV, WebM")
         self.assertContains(response, "Точная расшифровка")
         self.assertContains(response, "Читаемый текст")
         self.assertContains(response, "Имена и специальные термины")
@@ -2035,6 +2038,22 @@ class MediaToolsTests(TransactionTestCase):
         self.assertIn(str(job.id), response["Location"])
         self.assertEqual(job.options["language"], "ru")
         self.assertEqual(job.inputs.get().role, "media")
+        start.assert_called_once_with(job)
+
+    def test_audio_to_text_accepts_mov_video_upload(self):
+        with patch("studio.views.start_media_tool_worker", return_value=True) as start:
+            response = self.client.post(
+                "/tools/audio-to-text/",
+                {
+                    "media": SimpleUploadedFile("speech.mov", b"video", content_type="video/quicktime"),
+                    "language": "ru",
+                    "export_format": "txt",
+                    "transcription_mode": "accurate",
+                },
+            )
+        job = MediaToolJob.objects.get(kind=MediaToolJob.KIND_TRANSCRIBE)
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(job.inputs.get().media_file.name.endswith("speech.mov"))
         start.assert_called_once_with(job)
 
     def test_audio_to_text_accepts_long_original_filename(self):
